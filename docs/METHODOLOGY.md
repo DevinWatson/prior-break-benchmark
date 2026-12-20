@@ -17,13 +17,13 @@ Every task in PriorBreak satisfies four non-negotiable criteria:
 
 To separate **human-prior lock-in** from general lack of skill, full-suite families pair:
 
-- **Control Twin ($T_{\text{std}}$):** The problem expressed in familiar textbook representation or standard hypotheses.
-- **Prior-Shifted Twin ($T_{\text{shift}}$):** An isomorphic or assumption-relaxed problem in a non-standard substrate (e.g., pure bitwise `LOP3`, Zeckendorf radix, unreachable-state don't-care algebra, `Int`-only quadratic rings, or nonlinear physical regimes).
+- **Control Twin (`T_std`):** The problem expressed in familiar textbook representation or standard hypotheses.
+- **Prior-Shifted Twin (`T_shift`):** An isomorphic or assumption-relaxed problem in a non-standard substrate (e.g., pure bitwise `LOP3`, Zeckendorf radix, unreachable-state don't-care algebra, `Int`-only quadratic rings, or nonlinear physical regimes).
 
 From these pairs we report:
 
-- **Overall Pass Rate:** $\text{Pass}(T_{\text{shift}})$
-- **Prior-Lock-In Gap:** $\Delta_{\text{lock}} = \text{Pass}(T_{\text{std}}) - \text{Pass}(T_{\text{shift}})$
+- **Overall Pass Rate:** `Pass(T_shift)`
+- **Prior-Lock-In Gap:** `Δ_lock = Pass(T_std) − Pass(T_shift)`
 - **False-Impossibility Rate (FIR):** Fraction of constructively solvable prior-shifted instances on which a model asserts impossibility (reported alongside **True-Impossibility Recall** on matched unsolvable controls).
 
 ---

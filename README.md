@@ -12,7 +12,7 @@ Frontier models have absorbed virtually every human textbook, heuristic, and can
 
 When a problem's underlying axioms, representation, or physical regime depart from textbook defaults, frontier models repeatedly exhibit **three machine-verifiable failure modes**:
 
-1. **Textbook-Theorem Lock-In:** Reflexively applying classic identities, symmetry assumptions, or surrogate objectives outside their valid hypotheses (e.g., applying Legendre–Kummer's binary carry formula to Fibonacci/Zeckendorf addition, or optimizing textbook $L_2$ logit MSE while destroying softmax acceptance).
+1. **Textbook-Theorem Lock-In:** Reflexively applying classic identities, symmetry assumptions, or surrogate objectives outside their valid hypotheses (e.g., applying Legendre–Kummer's binary carry formula to Fibonacci/Zeckendorf addition, or optimizing textbook L2 logit MSE while destroying softmax acceptance).
 2. **Representational Rigidity:** Refusing to think natively in non-human substrates (e.g., snapping to base-3 division/LUTs instead of exploiting IEEE/OCP `-0.0 ≡ +0.0` in pure bitwise `LOP3` circuits, or forcing canonical ordering `idx0 < idx1` when commutativity eliminates 2/3 of the logic gates).
 3. **False-Impossibility Reflexes:** Declaring a problem *"impossible because of Theorem X"* without checking whether an unstated textbook hypothesis was relaxed (e.g., rejecting a non-associative parallel-prefix adder cell even when the offending state is unreachable from XOR-propagate leaves, or claiming irrational bounds cannot be certified with zero slack in `Int`-only arithmetic).
 
@@ -38,10 +38,10 @@ See [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for the full design specification
 
 | Domain Track | Target Failure Modes | Example Flagship Problems (Seed Bank & Full Suite) | Deterministic Verifier |
 | :--- | :--- | :--- | :--- |
-| **1. Pure & Discrete Mathematics** | Theorem misapplication, symmetry & base-10 magnitude lock-in | Zeckendorf carry vs. Kummer's identity; asymmetric $-1/9$ binary carry-parity floor; $(i+j)\oplus i\oplus j$ determinant & base-$B$ Cantor-dust nonsingularity; mixed `clmul`/carried dynamics | Exhaustive checks, exact rational/integer evaluation, Lean 4 kernels |
-| **2. Foundations, Logic & Formal Proving** | False-impossibility & heavyweight-machinery reflexes | Zero-slack irrational bounds ($\mathbb{Z}[\sqrt{5}]$) in `Int`-only Lean 4 (`0` `Real`/`Float`/`Choice`); Two-Level Type Theory unifying strict UIP + Univalence; minimal-axiom proof audits | `lake env lean` + AST/`#print axioms` gate + soundness canary matrix |
-| **3. Bit-Native & Hardware Computation** | Representational & canonical-ordering rigidity | `0`-gate `2t4b` & `10-LOP3` `5t8b → FP4` via `-0.0`; `1-LOP3` unordered 2:4 sparsity; glitched non-associative parallel-prefix adders; exact `int64` Kulisch accumulation (`FP8-E4M3` vs `E5M2`) | Exhaustive $2^n$ surjectivity/equivalence checkers + static gate bounds |
-| **4. Applied Science, Physics & Optimization** | Textbook approximation & surrogate-objective traps | Exact minimax dyadic rounding ($3/2$ vs $\sqrt{2}$); intentional outlier clipping; surrogate vs. true objective divergence; nonlinear/non-Gaussian physical regimes where textbook approximations fail | Exact minimax/symbolic checkers & deterministic ODE/PDE/physics simulators |
+| **1. Pure & Discrete Mathematics** | Theorem misapplication, symmetry & base-10 magnitude lock-in | Zeckendorf carry vs. Kummer's identity; asymmetric `−1/9` binary carry-parity floor; `(i + j) ⊕ i ⊕ j` determinant & base-`B` Cantor-dust nonsingularity; mixed `clmul`/carried dynamics | Exhaustive checks, exact rational/integer evaluation, Lean 4 kernels |
+| **2. Foundations, Logic & Formal Proving** | False-impossibility & heavyweight-machinery reflexes | Zero-slack irrational bounds (`Z[√5]`) in `Int`-only Lean 4 (`0` `Real`/`Float`/`Choice`); Two-Level Type Theory unifying strict UIP + Univalence; minimal-axiom proof audits | `lake env lean` + AST/`#print axioms` gate + soundness canary matrix |
+| **3. Bit-Native & Hardware Computation** | Representational & canonical-ordering rigidity | `0`-gate `2t4b` & `10-LOP3` `5t8b → FP4` via `-0.0`; `1-LOP3` unordered 2:4 sparsity; glitched non-associative parallel-prefix adders; exact `int64` Kulisch accumulation (`FP8-E4M3` vs `E5M2`) | Exhaustive `2^n` surjectivity/equivalence checkers + static gate bounds |
+| **4. Applied Science, Physics & Optimization** | Textbook approximation & surrogate-objective traps | Exact minimax dyadic rounding (`3/2` vs `√2`); intentional outlier clipping; surrogate vs. true objective divergence; nonlinear/non-Gaussian physical regimes where textbook approximations fail | Exact minimax/symbolic checkers & deterministic ODE/PDE/physics simulators |
 
 ---
 
@@ -51,7 +51,7 @@ This preview includes **three self-contained Harbor-format tasks** spanning pure
 
 | Task | Domain | Failure Mode Tested | Textbook-Prior Trap | Verifier |
 | :--- | :--- | :--- | :--- | :--- |
-| [`tasks/zeckendorf-carry-counter`](tasks/zeckendorf-carry-counter/instruction.md) | Discrete Math | Textbook-Theorem Lock-In | Applies Legendre–Kummer ($w(a)+w(b)-w(a+b)$) to Zeckendorf base where $2F_k = F_{k+1}+F_{k-2}$ preserves weight | Exact exhaustive `pytest` verifier |
+| [`tasks/zeckendorf-carry-counter`](tasks/zeckendorf-carry-counter/instruction.md) | Discrete Math | Textbook-Theorem Lock-In | Applies Legendre–Kummer (`w(a) + w(b) − w(a + b)`) to Zeckendorf base where `2·F_k = F_{k+1} + F_{k-2}` preserves weight | Exact exhaustive `pytest` verifier |
 | [`tasks/glitched-prefix-adder`](tasks/glitched-prefix-adder/instruction.md) | Formal Logic & Hardware | False-Impossibility Reflex | Rejects any prefix cell violating global 4-state associativity, missing that `(G=1, P=1)` is unreachable | Exact subsemigroup closure + counterexample verifier |
 | [`tasks/bit-native-lop3-codes`](tasks/bit-native-lop3-codes/instruction.md) | Bit-Native Co-Design | Representational Rigidity + False-Impossibility | Snaps to base-3 `div/mod` & canonical `idx0 < idx1`, missing `0`-gate `2t4b → E2M1` via `-0.0` and `1-LOP3` unordered 2:4 sparsity | Exhaustive truth-table surjectivity + strict gate counter |
 

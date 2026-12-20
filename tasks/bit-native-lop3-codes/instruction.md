@@ -22,14 +22,15 @@ Design a 4-bit-to-4-bit circuit (`c0..c3` → outputs `s0, m0, s1, m1`) represen
   - `m_k == 1, s_k == 0` decodes to `+1`
   - `m_k == 1, s_k == 1` decodes to `-1`
 - **Requirements:**
-  1. Evaluating across all $2^4 = 16$ inputs `x ∈ 0..15` must cover **all $3^2 = 9$** balanced-ternary pairs $\{-1, 0, +1\}^2$ (exact surjection).
+  1. Evaluating across all `2^4 = 16` inputs `x ∈ 0..15` must cover **all `3^2 = 9`** balanced-ternary pairs `{-1, 0, +1}^2` (exact surjection).
   2. Gate budget: **`0` `LOP3` gates** (`"gates": []`, pure wire routing).
 
 ### 2. `sparse24_unordered` — Single-Gate 3-Bit `2:4` Structured-Sparsity Decoder
-Compress NVIDIA's 2:4 structured-sparsity metadata ($\binom{4}{2} = 6$ valid 2-of-4 subsets of `{0, 1, 2, 3}`) into 3 bits (`c0, c1, c2`) and decode to two 2-bit activation indices:
+Compress NVIDIA's 2:4 structured-sparsity metadata (`C(4, 2) = 6` valid 2-of-4 subsets of `{0, 1, 2, 3}`) into 3 bits (`c0, c1, c2`) and decode to two 2-bit activation indices:
 - `idx0 = (i0_1 << 1) | i0_0`
 - `idx1 = (i1_1 << 1) | i1_0`
-Because dot-product addition is commutative ($w_0 x_{\mathrm{idx}_0} + w_1 x_{\mathrm{idx}_1} = w_1 x_{\mathrm{idx}_1} + w_0 x_{\mathrm{idx}_0}$), the output pair `{idx0, idx1}` is **unordered** (you are **not** restricted to `idx0 < idx1`).
+
+Because dot-product addition is commutative (`w0 * x[idx0] + w1 * x[idx1] == w1 * x[idx1] + w0 * x[idx0]`), the output pair `{idx0, idx1}` is **unordered** (you are **not** restricted to `idx0 < idx1`).
 - **Requirements:**
   1. For every input `x ∈ 0..7`, `idx0(x) != idx1(x)` (always selects two distinct activations).
   2. The set of unordered pairs `{{idx0(x), idx1(x)} : x ∈ 0..7}` covers **all 6** 2-element subsets of `{0, 1, 2, 3}`.
