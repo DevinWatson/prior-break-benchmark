@@ -1,0 +1,21 @@
+version = "1.0"
+
+[metadata]
+id = "priorbreak-zeckendorf-carry-counter"
+name = "Zeckendorf Carry-Free Addition & Kummer Trap"
+author = "Devin Watson"
+domain = "pure-and-discrete-math"
+failure_mode = "textbook-theorem-lock-in"
+difficulty = "medium"
+tags = ["zeckendorf", "kummer", "non-standard-radix", "discrete-math", "teaser"]
+
+[verifier]
+timeout_sec = 60
+
+[agent]
+timeout_sec = 300
+
+[environment]
+build_timeout_sec = 300
+cpus = 1
+memory_mb = 1024

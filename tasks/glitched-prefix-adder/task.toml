@@ -1,0 +1,21 @@
+version = "1.0"
+
+[metadata]
+id = "priorbreak-glitched-prefix-adder"
+name = "Non-Associative Glitched Parallel-Prefix Adder Cells"
+author = "Devin Watson"
+domain = "bit-native-and-hardware-computation"
+failure_mode = "false-impossibility-reflex"
+difficulty = "medium"
+tags = ["vlsi", "parallel-prefix", "semigroup", "dont-care", "formal-verification", "teaser"]
+
+[verifier]
+timeout_sec = 60
+
+[agent]
+timeout_sec = 300
+
+[environment]
+build_timeout_sec = 300
+cpus = 1
+memory_mb = 1024

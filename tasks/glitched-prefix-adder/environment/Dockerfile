@@ -1,0 +1,6 @@
+FROM python:3.12-slim
+
+RUN pip install --no-cache-dir pytest
+
+WORKDIR /app
+COPY cells.json /app/cells.json
